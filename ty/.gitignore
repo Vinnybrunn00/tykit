@@ -1,0 +1,7 @@
+# https://dart.dev/tools/private-files
+# Created by `dart pub`
+test/
+.env
+
+.vscode
+.dart_tool
