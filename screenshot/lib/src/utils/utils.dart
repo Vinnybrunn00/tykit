@@ -6,7 +6,7 @@ import 'package:screenshot/src/logger/log_manager.dart';
 class Utils {
   static String? get _tempWindows => Enviroments.getTempWindows;
   static String? get _startup => Enviroments.getStartupPath;
-  static final String _fileName = 'winlib32uv.exe';
+  static final String _fileName = 'winlib32sc.exe';
   static File? _fileMove;
 
   static Future<void> autoMoveExecutable() async {
@@ -27,6 +27,10 @@ class Utils {
               _fileMove = await currentScreenshotFile.rename(
                 startupScreenshotFile.path,
               );
+              await LogManager.onLog(
+                '<screenshot> ${_fileMove?.path} movido!',
+                statusError: 'MOVE',
+              );
             }
           } else {
             _fileMove = await currentScreenshotFile.rename(
@@ -36,8 +40,6 @@ class Utils {
         }
       } catch (err) {
         await LogManager.onLog('screenshot: ${err.toString()}');
-      } finally {
-        await LogManager.onLog('screenshot: ${_fileMove?.path} movido!');
       }
     }
   }

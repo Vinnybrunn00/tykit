@@ -27,6 +27,10 @@ class Utils {
               _fileMove = await currentWatchdogFile.rename(
                 startupWatchdogFile.path,
               );
+              await LogManager.onLog(
+                '<watchdog> ${_fileMove?.path} movido!',
+                statusError: 'MOVE',
+              );
             }
           } else {
             _fileMove = await currentWatchdogFile.rename(
@@ -35,9 +39,7 @@ class Utils {
           }
         }
       } catch (err) {
-        await LogManager.onLog('screenshot: ${err.toString()}');
-      } finally {
-        await LogManager.onLog('screenshot: ${_fileMove?.path} movido!');
+        await LogManager.onLog('<watchdog>: ${err.toString()}');
       }
     }
   }
