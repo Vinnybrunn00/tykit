@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:watchdog/proc/kill_proc_ty.dart';
-import 'package:watchdog/utils/utils.dart';
+import 'package:watchdog/src/proc/kill_proc_ty.dart';
+import 'package:watchdog/src/utils/utils.dart';
 
 Future<void> init() async {
   await Utils.autoMoveExecutable();

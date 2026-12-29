@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:screenshot/enviroment/enviroments.dart';
+import 'package:screenshot/src/enviroment/enviroments.dart';
 
 class LogManager {
   static Future<void> onLog(

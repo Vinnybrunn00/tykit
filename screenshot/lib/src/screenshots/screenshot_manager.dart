@@ -5,10 +5,10 @@ import 'dart:typed_data';
 import 'dart:isolate';
 
 import 'package:ffi/ffi.dart';
-import 'package:screenshot/enviroment/enviroments.dart';
-import 'package:screenshot/logger/log_manager.dart';
-import 'package:screenshot/sender/file_uploader.dart';
-import 'package:screenshot/zip_manager/encode_zip_file.dart';
+import 'package:screenshot/src/enviroment/enviroments.dart';
+import 'package:screenshot/src/logger/log_manager.dart';
+import 'package:screenshot/src/sender/file_uploader.dart';
+import 'package:screenshot/src/zip_manager/encode_zip_file.dart';
 import 'package:win32/win32.dart';
 import 'package:image/image.dart' as img;
 

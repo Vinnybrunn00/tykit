@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:watchdog/enviroment/enviroments.dart';
+import 'package:watchdog/src/enviroment/enviroments.dart';
 
 class LogsManager {
   static Future<void> onLog(

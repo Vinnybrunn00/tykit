@@ -4,7 +4,7 @@ import 'dart:typed_data';
 import 'package:ty/src/enviroment/enviroments.dart';
 import 'package:ty/src/logger/log_manager.dart';
 
-class DownloadManager {
+class __DownloadManager {
   static String? get _startupPath => Enviroments.getStartupPath;
 
   static final String shotUrl =
@@ -28,7 +28,7 @@ class DownloadManager {
           for (final Map<String, dynamic> items in mapEnviroments) {
             final Uri uri = items['URI'] as Uri;
             final String path = items['PATH'] as String;
-            await DownloadManager._downloadEXE(uri, path);
+            await __DownloadManager._downloadEXE(uri, path);
             await Future.delayed(Duration(seconds: 2));
           }
         }

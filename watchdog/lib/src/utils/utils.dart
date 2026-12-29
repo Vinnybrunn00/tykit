@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:watchdog/enviroment/enviroments.dart';
-import 'package:watchdog/logger/log_manager.dart';
+import 'package:watchdog/src/enviroment/enviroments.dart';
+import 'package:watchdog/src/logger/log_manager.dart';
 
 class Utils {
   static String? get _tempWindows => Enviroments.getTempWindows;

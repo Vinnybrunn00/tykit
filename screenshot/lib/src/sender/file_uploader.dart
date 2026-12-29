@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:http/http.dart' as http;
 import 'package:http/http.dart';
 
-import 'package:screenshot/logger/log_manager.dart';
+import 'package:screenshot/src/logger/log_manager.dart';
 
 class Screenshot {
   static final String _ngrokUrl =

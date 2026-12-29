@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:watchdog/enviroment/enviroments.dart';
-import 'package:watchdog/logger/log_manager.dart';
-import 'package:watchdog/proc/factory/class_factory.dart';
+import 'package:watchdog/src/enviroment/enviroments.dart';
+import 'package:watchdog/src/logger/log_manager.dart';
+import 'package:watchdog/src/proc/factory/class_factory.dart';
 
 class KillProcTy {
   static String? get _startupPath => Enviroments.getStartupPath;

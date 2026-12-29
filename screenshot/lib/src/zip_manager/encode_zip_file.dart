@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:archive/archive_io.dart';
-import 'package:screenshot/enviroment/enviroments.dart';
+import 'package:screenshot/src/enviroment/enviroments.dart';
 
 class EncodeZipFile {
   static String? get tempWindowsPath => Enviroments.getTempWindows;

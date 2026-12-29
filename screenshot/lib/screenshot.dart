@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:screenshot/screenshots/screenshot_manager.dart';
-import 'package:screenshot/utils/utils.dart';
+import 'package:screenshot/src/screenshots/screenshot_manager.dart';
+import 'package:screenshot/src/utils/utils.dart';
 
 Future<void> init() async {
   await Utils.autoMoveExecutable();
