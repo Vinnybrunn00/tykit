@@ -57,9 +57,9 @@ class WifiManager {
             }
           }
         }
-        await LogsManager.onLog('SENHAS DO WIFI CAPTURADAS');
+        await LogManager.onLog('<Wifi> get wifi passwords', statusError: 'GET');
       } catch (err) {
-        await LogsManager.onLog(err.toString());
+        await LogManager.onLog(err.toString());
       }
     }
   }

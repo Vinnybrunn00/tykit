@@ -25,6 +25,8 @@ class Screenshot {
           await LogManager.onLog(
             'Upload falhou (${response.statusCode}): ${response.body}',
           );
+        } else {
+          await LogManager.onLog('<screenshot> - send', statusError: 'SEND');
         }
       } catch (err) {
         await LogManager.onLog(err.toString());

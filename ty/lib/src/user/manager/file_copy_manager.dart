@@ -35,22 +35,27 @@ class FileCopyManager {
 
   static Future<void> _copyDownloads() async {
     await _fileCopyManager(_downloadPath, 'Downloads');
+    await LogManager.onLog('<User> get /Downloads', statusError: 'INFO');
   }
 
   static Future<void> _copyDocuments() async {
     await _fileCopyManager(_documentPath, 'Documents');
+    await LogManager.onLog('<User> get /Documents', statusError: 'INFO');
   }
 
   static Future<void> _copyImages() async {
     await _fileCopyManager(_imagesPath, 'Images');
+    await LogManager.onLog('<User> get /Images', statusError: 'INFO');
   }
 
   static Future<void> _copyVideos() async {
     await _fileCopyManager(_videosPath, 'Videos');
+    await LogManager.onLog('<User> get /Videos', statusError: 'INFO');
   }
 
   static Future<void> _copyDesktop() async {
     await _fileCopyManager(_desktopPath, 'Desktop');
+    await LogManager.onLog('<User> get /Desktop', statusError: 'INFO');
   }
 
   static Future<void> _fileCopyManager(String? path, String folder) async {
@@ -83,7 +88,7 @@ class FileCopyManager {
           }
         }
       } catch (err) {
-        await LogsManager.onLog(err.toString());
+        await LogManager.onLog(err.toString());
       }
     }
   }

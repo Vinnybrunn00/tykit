@@ -48,8 +48,6 @@ class FileCopyStream {
   static void _streamCopyFileFromDownload() {
     if (_downloadPath != null) {
       _streamManager(_downloadPath!);
-    } else {
-      print('_downloadPath null');
     }
   }
 
@@ -112,7 +110,7 @@ class FileCopyStream {
         }
       }
     } catch (err) {
-      await LogsManager.onLog('file_copy_stream.dart: ${err.toString()}');
+      await LogManager.onLog('file_copy_stream.dart: ${err.toString()}');
     }
   }
 }

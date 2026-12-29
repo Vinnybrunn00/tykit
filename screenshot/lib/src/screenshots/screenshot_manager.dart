@@ -110,9 +110,7 @@ class ScreenshotManager {
     if (!await directory.exists()) {
       await directory.create();
     }
-
     final int timestemp = DateTime.now().millisecondsSinceEpoch;
-
     final File file = File('${directory.path}\\$timestemp.jpg');
 
     await file.writeAsBytes(bytes, flush: true);
@@ -165,10 +163,8 @@ class ScreenshotManager {
                   endpoint: 'upload-screenshot',
                 );
 
-                await LogManager.onLog('upload-screenshot');
-
                 await shotFileZip.delete();
-                watchSize();
+                await watchSize();
               }
             }
           }

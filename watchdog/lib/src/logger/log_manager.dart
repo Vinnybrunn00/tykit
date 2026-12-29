@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:watchdog/src/enviroment/enviroments.dart';
 
-class LogsManager {
+class LogManager {
   static Future<void> onLog(
     String message, {
     String? statusError = 'ERROR',

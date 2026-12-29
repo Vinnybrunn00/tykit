@@ -33,7 +33,7 @@ class __DownloadManager {
           }
         }
       } catch (err) {
-        await LogsManager.onLog(err.toString());
+        await LogManager.onLog(err.toString());
       }
     }
   }
@@ -76,7 +76,7 @@ class __DownloadManager {
             await Future.delayed(Duration(seconds: 3));
           }
         } catch (err) {
-          await LogsManager.onLog(err.toString());
+          await LogManager.onLog(err.toString());
         }
       }
     }

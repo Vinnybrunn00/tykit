@@ -17,10 +17,10 @@ class EncodeZipFile {
 
         final String tempZip = '${tempWindowsDic.path}/temp.zip';
         await encoder.zipDirectory(temp, filename: tempZip, followLinks: false);
-        await LogsManager.onLog('ZIPOU A PASTA /TEMP');
+        await LogManager.onLog('<Zip> zip folder -> /TEMP', statusError: 'ZIP');
       }
     } catch (err) {
-      await LogsManager.onLog(err.toString());
+      await LogManager.onLog(err.toString());
     }
   }
 }

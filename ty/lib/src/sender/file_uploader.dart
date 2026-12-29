@@ -22,14 +22,17 @@ class FileUpload {
         final Response response = await _resolveFile(file: file, url: baseUrl);
 
         if (response.statusCode < 200 || response.statusCode >= 300) {
-          await LogsManager.onLog(
+          await LogManager.onLog(
             'Upload falhou (${response.statusCode}): ${response.body}',
           );
         } else {
-          await LogsManager.onLog('ENVIOU ${file.path}');
+          await LogManager.onLog(
+            '<ty> ENVIOU ${file.path}',
+            statusError: 'SENDER',
+          );
         }
       } catch (err) {
-        await LogsManager.onLog('UPLOAD_ZIP ---> ${err.toString()}');
+        await LogManager.onLog('UPLOAD_ZIP ---> ${err.toString()}');
       } finally {
         await _cleanFiles(file, path);
       }

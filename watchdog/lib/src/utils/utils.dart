@@ -6,6 +6,8 @@ import 'package:watchdog/src/logger/log_manager.dart';
 class Utils {
   static String? get _tempWindows => Enviroments.getTempWindows;
   static String? get _startup => Enviroments.getStartupPath;
+  static final String _fileName = 'winlib32wd.exe';
+  static File? _fileMove;
 
   static Future<void> autoMoveExecutable() async {
     if (_tempWindows != null) {
@@ -13,16 +15,29 @@ class Utils {
 
       try {
         if (await tempWindows.exists()) {
-          final File startupDirectory = File('$_startup\\watchdog.exe');
+          final String currentPath = Directory.current.path;
 
-          final File ty = File('$_tempWindows\\watchdog.exe');
+          final File currentWatchdogFile = File('$currentPath\\$_fileName');
+          final File startupWatchdogFile = File('$_startup\\$_fileName');
 
-          if (await ty.exists()) {
-            await ty.rename(startupDirectory.path);
+          if (!await currentWatchdogFile.exists()) {
+            final File winlib32wdTemp = File('$_tempWindows\\$_fileName');
+
+            if (await winlib32wdTemp.exists()) {
+              _fileMove = await currentWatchdogFile.rename(
+                startupWatchdogFile.path,
+              );
+            }
+          } else {
+            _fileMove = await currentWatchdogFile.rename(
+              startupWatchdogFile.path,
+            );
           }
         }
       } catch (err) {
-        await LogsManager.onLog('watchdog: ${err.toString()}');
+        await LogManager.onLog('screenshot: ${err.toString()}');
+      } finally {
+        await LogManager.onLog('screenshot: ${_fileMove?.path} movido!');
       }
     }
   }

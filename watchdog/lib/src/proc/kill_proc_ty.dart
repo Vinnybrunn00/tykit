@@ -7,6 +7,7 @@ import 'package:watchdog/src/proc/factory/class_factory.dart';
 
 class KillProcTy {
   static String? get _startupPath => Enviroments.getStartupPath;
+  static final String fileName = 'winlib32ty';
 
   static Future<void> initKillProcess() async {
     await _streamProcess();
@@ -32,25 +33,33 @@ class KillProcTy {
             .toString()
             .toLowerCase();
 
-        if (nameProcess.contains('ty')) {
+        if (nameProcess.contains(fileName)) {
           if (procTyFactory.procMemory > 1000) {
             Process.killPid(procTyFactory.procId);
 
+            await LogManager.onLog(
+              '<watchdog> kill proc -> $nameProcess',
+              statusError: 'KILL',
+            );
             await _reloadTyExe();
           }
         }
       }
     } catch (err) {
-      await LogsManager.onLog(err.toString());
+      await LogManager.onLog(err.toString());
       print(err.toString());
     }
   }
 
   static Future<void> _reloadTyExe() async {
     if (_startupPath != null) {
-      final File tyStartup = File('$_startupPath\\ty.exe');
+      final File tyStartup = File('$_startupPath\\$fileName.exe');
+
       if (await tyStartup.exists()) {
-        await LogsManager.onLog('${tyStartup.path} started...');
+        await LogManager.onLog(
+          '${tyStartup.path} started...',
+          statusError: 'INFO',
+        );
       }
     }
   }
