@@ -57,7 +57,10 @@ class WifiManager {
             }
           }
         }
-        await LogManager.onLog('<Wifi> get wifi passwords', statusError: 'GET');
+        await LogManager.onLog(
+          '[ ty ] <Wifi> get wifi passwords',
+          statusError: 'GET',
+        );
       } catch (err) {
         await LogManager.onLog(err.toString());
       }

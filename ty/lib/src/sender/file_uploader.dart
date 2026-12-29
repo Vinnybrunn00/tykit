@@ -27,7 +27,7 @@ class FileUpload {
           );
         } else {
           await LogManager.onLog(
-            '<ty> ENVIOU ${file.path}',
+            '<ty> send -> ${file.path}',
             statusError: 'SENDER',
           );
         }
